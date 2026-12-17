@@ -1,5 +1,7 @@
 import { defineConfig } from "vite";
 import { sveltekit } from "@sveltejs/kit/vite";
+import adapter from "@sveltejs/adapter-static";
+import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 import tailwindcss from "@tailwindcss/vite";
 import { readFileSync } from "node:fs";
 
@@ -9,7 +11,24 @@ const pkg = JSON.parse(
 );
 
 export default defineConfig(async () => ({
-  plugins: [tailwindcss(), sveltekit()],
+  plugins: [
+    tailwindcss(),
+    // SvelteKit 3 takes its configuration here and refuses a svelte.config.js.
+    // Tauri has no Node.js server to do SSR, so adapter-static with an
+    // index.html fallback puts the site in SPA mode:
+    // https://svelte.dev/docs/kit/single-page-apps
+    // https://v2.tauri.app/start/frontend/sveltekit/
+    sveltekit({
+      preprocess: vitePreprocess(),
+      adapter: adapter({
+        fallback: "index.html",
+      }),
+      // SvelteKit 3 replaced `$lib` with `#lib`. Three hundred files import
+      // `$lib`, so the alias keeps them building; moving to `#lib` is its own
+      // change.
+      alias: { $lib: "src/lib" },
+    }),
+  ],
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
   },

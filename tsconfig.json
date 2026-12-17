@@ -1,5 +1,7 @@
 {
-  "extends": "./.svelte-kit/tsconfig.json",
+  "extends": "$app/tsconfig",
+  "include": ["src", "test", "*"],
+  "exclude": ["src/service-worker"],
   "compilerOptions": {
     "allowJs": true,
     "checkJs": true,
@@ -11,9 +13,8 @@
     "strict": true,
     "moduleResolution": "bundler"
   }
-  // Path aliases are handled by https://svelte.dev/docs/kit/configuration#alias
-  // except $lib which is handled by https://svelte.dev/docs/kit/configuration#files
+  // `$lib` comes from the `alias` option of `sveltekit()` in vite.config.js.
   //
-  // If you want to overwrite includes/excludes, make sure to copy over the relevant includes/excludes
-  // from the referenced tsconfig.json - TypeScript does not merge them in
+  // `include` and `exclude` above are the ones `svelte-kit sync` asks for:
+  // TypeScript does not merge them with those of `$app/tsconfig`.
 }
