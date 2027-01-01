@@ -45,4 +45,4 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 # devices screen. `default-features = false` drops `image` and `svg`, which
 # would pull a graphics stack into a server binary; what is left has no
 # dependencies at all.
-qrcode = { version = "0.14", default-features = false }
+qrcode = { version = "0.15", default-features = false }
